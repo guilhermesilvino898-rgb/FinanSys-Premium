@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Lançamentos · FinanSys{% endblock %}
+{% block heading %}Lançamentos{% endblock %}
+{% block content %}
+<section class="panel form-panel"><div class="panel-heading"><div><span class="eyebrow">MOVIMENTAÇÃO</span><h3>{{ 'Editar lançamento' if editar else 'Adicionar lançamento' }}</h3></div></div>
+<form method="post" action="{{ url_for('editar_lancamento', item_id=editar.id) if editar else url_for('lancamentos') }}" class="form-grid">
+  <label>Descrição<input name="descricao" required maxlength="100" placeholder="Ex.: Conta de energia" value="{{ editar.descricao if editar else '' }}"></label>
+  <label>Valor (R$)<input name="valor" required inputmode="decimal" placeholder="0,00" value="{{ ('%.2f'|format(editar.valor_centavos/100)).replace('.', ',') if editar else '' }}"></label>
+  <label>Tipo<select name="tipo" id="tipo" required><option value="despesa" {{ 'selected' if editar and editar.tipo == 'despesa' }}>Despesa</option><option value="receita" {{ 'selected' if editar and editar.tipo == 'receita' }}>Receita</option></select></label>
+  <label>Categoria<select name="categoria_id" id="categoria" required>{% for c in categorias %}<option value="{{ c.id }}" data-tipo="{{ c.tipo }}" {{ 'selected' if editar and editar.categoria_id == c.id }}>{{ c.nome }} · {{ c.tipo }}</option>{% endfor %}</select></label>
+  <label>Data<input type="date" name="data" required value="{{ editar.data if editar else hoje }}"></label>
+  <label>Observação<input name="observacao" maxlength="250" placeholder="Opcional" value="{{ editar.observacao if editar else '' }}"></label>
+  <div class="form-actions"><button class="btn btn-primary">{{ 'Salvar alterações' if editar else 'Cadastrar lançamento' }}</button>{% if editar %}<a class="btn btn-secondary" href="{{ url_for('lancamentos', mes=mes) }}">Cancelar</a>{% endif %}</div>
+</form></section>
+<section class="panel"><div class="panel-heading"><div><span class="eyebrow">HISTÓRICO</span><h3>Movimentações do período</h3></div><form class="month-form"><input type="month" name="mes" value="{{ mes }}"><button class="btn btn-secondary">Filtrar</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th>Ações</th></tr></thead><tbody>
+{% for item in itens %}<tr><td>{{ item.data }}</td><td><b>{{ item.descricao }}</b><small class="table-note">{{ item.observacao }}</small></td><td>{{ item.categoria_nome }}</td><td><span class="pill {{ item.tipo }}">{{ item.tipo }}</span></td><td class="{{ 'positive' if item.tipo == 'receita' else 'negative' }}">{{ item.valor_centavos|moeda }}</td><td class="actions"><a href="{{ url_for('editar_lancamento', item_id=item.id) }}">Editar</a><form method="post" action="{{ url_for('remover_lancamento', item_id=item.id) }}" onsubmit="return confirm('Remover este lançamento?')"><button class="link-danger">Excluir</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="empty-cell">Nenhum lançamento neste período.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

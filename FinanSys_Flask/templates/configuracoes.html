@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Configurações · FinanSys{% endblock %}
+{% block heading %}Configurações{% endblock %}
+{% block content %}
+<section class="panel"><div class="panel-heading"><div><span class="eyebrow">PREFERÊNCIAS</span><h3>Aparência</h3></div></div><p class="muted">Escolha como deseja visualizar o FinanSys.</p>
+<form method="post" class="inline-form"><label>Tema<select name="tema"><option value="escuro" {{ 'selected' if tema == 'escuro' }}>Escuro</option><option value="claro" {{ 'selected' if tema == 'claro' }}>Claro</option></select></label><button class="btn btn-primary">Salvar preferência</button></form></section>
+<section class="panel"><h3>Sobre os dados</h3><p class="muted">Os registros são armazenados localmente no arquivo <code>data/finansys.db</code>. Faça cópias de segurança dessa pasta para preservar seus dados.</p><p class="muted">Esta versão não envia seus dados financeiros para serviços externos.</p></section>
+{% endblock %}

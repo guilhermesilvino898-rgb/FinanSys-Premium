@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Categorias · FinanSys{% endblock %}
+{% block heading %}Categorias{% endblock %}
+{% block content %}
+<section class="panel form-panel"><div class="panel-heading"><div><span class="eyebrow">ORGANIZAÇÃO</span><h3>Nova categoria</h3></div></div>
+<form method="post" class="inline-form"><label>Nome<input name="nome" required maxlength="50" placeholder="Ex.: Educação"></label><label>Tipo<select name="tipo"><option value="despesa">Despesa</option><option value="receita">Receita</option></select></label><button class="btn btn-primary">Adicionar</button></form></section>
+<section class="panel"><div class="panel-heading"><h3>Categorias cadastradas</h3></div><div class="category-list">
+{% for c in categorias %}<div class="category-item"><div><b>{{ c.nome }}</b><span class="pill {{ c.tipo }}">{{ c.tipo }}</span></div><form method="post" action="{{ url_for('remover_categoria', categoria_id=c.id) }}" onsubmit="return confirm('Excluir esta categoria?')"><button class="link-danger">Excluir</button></form></div>{% endfor %}
+</div><p class="muted note">Categorias vinculadas a lançamentos não podem ser removidas.</p></section>
+{% endblock %}

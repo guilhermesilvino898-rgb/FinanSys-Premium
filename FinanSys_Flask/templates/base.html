@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-br" data-theme="{{ tema }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909"><title>{% block title %}FinanSys 2.0{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="layout">
+  <aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">F<span>✦</span></span><span class="brand-name">Finan<span>Sys</span><small>BLACK & GOLD / 2.0</small></span></a>
+    <div class="nav-label">WORKSPACE</div><nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}"><b>◈</b><span>Dashboard</span><i></i></a>
+      <a href="{{ url_for('lancamentos') }}" class="{{ 'active' if 'lancamento' in (request.endpoint or '') }}"><b>⇄</b><span>Movimentações</span></a>
+      <a href="{{ url_for('categorias') }}" class="{{ 'active' if 'categorias' in (request.endpoint or '') }}"><b>▤</b><span>Categorias</span></a>
+      <a href="{{ url_for('orcamentos') }}" class="{{ 'active' if request.endpoint == 'orcamentos' }}"><b>◉</b><span>Orçamentos</span></a>
+      <a href="{{ url_for('metas') }}" class="{{ 'active' if request.endpoint == 'metas' }}"><b>◎</b><span>Metas financeiras</span><em>NOVO</em></a>
+      <a href="{{ url_for('relatorios') }}" class="{{ 'active' if request.endpoint == 'relatorios' }}"><b>▥</b><span>Relatórios</span></a>
+    </nav>
+    <div class="nav-label second-label">SISTEMA</div><nav>
+      <a href="{{ url_for('configuracoes') }}" class="{{ 'active' if request.endpoint == 'configuracoes' }}"><b>⚙</b><span>Configurações</span></a>
+      <a href="{{ url_for('backup') }}"><b>⬇</b><span>Backup de dados</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span><div><b>Sistema operacional</b><small>SQLite · armazenamento local</small></div></div>
+  </aside>
+  <main class="main"><header class="topbar"><div><span class="eyebrow">FINANSYS / CENTRAL DE COMANDO</span><h1>{% block heading %}Visão geral{% endblock %}</h1></div><div class="top-actions"><span class="system-pill"><i></i> SISTEMA ONLINE</span><span class="today">{{ ano_atual }}</span><a class="avatar" href="{{ url_for('configuracoes') }}">FS</a></div></header>
+    {% with mensagens = get_flashed_messages(with_categories=true) %}{% for tipo, mensagem in mensagens %}<div class="flash {{ tipo }}">{{ mensagem }}</div>{% endfor %}{% endwith %}
+    <div class="page-content">{% block content %}{% endblock %}</div><footer><span>FinanSys 2.0 <b>BLACK &amp; GOLD</b></span><span>Seus dados permanecem neste dispositivo.</span></footer>
+  </main>
+</div></body></html>

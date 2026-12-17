@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Relatórios · FinanSys{% endblock %}
+{% block heading %}Relatórios{% endblock %}
+{% block content %}
+<section class="panel"><div class="panel-heading"><div><span class="eyebrow">DESEMPENHO</span><h3>Relatório mensal</h3></div><form class="month-form"><input type="month" name="mes" value="{{ mes }}"><button class="btn btn-secondary">Atualizar</button></form></div>
+<div class="stats-grid compact"><article class="stat-card"><span>Receitas</span><strong class="positive">{{ dados.receitas|moeda }}</strong></article><article class="stat-card"><span>Despesas</span><strong class="negative">{{ dados.despesas|moeda }}</strong></article><article class="stat-card"><span>Saldo</span><strong class="{{ 'negative' if dados.saldo < 0 else 'positive' }}">{{ dados.saldo|moeda }}</strong></article></div>
+<h3>Despesas por categoria</h3>{% for g in gastos %}<div class="bar-row"><span>{{ g.nome }}</span><div class="bar-track"><i style="width: {{ (g.total * 100 / (dados.despesas or 1))|round(1) }}%"></i></div><b>{{ g.total|moeda }}</b></div>{% else %}<p class="muted">Sem despesas registradas neste mês.</p>{% endfor %}
+<a class="btn btn-primary export-btn" href="{{ url_for('baixar_csv', mes=mes) }}">↓ Exportar lançamentos em CSV</a></section>
+<section class="panel"><div class="panel-heading"><h3>Detalhamento</h3></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th></tr></thead><tbody>{% for i in itens %}<tr><td>{{ i.data }}</td><td>{{ i.descricao }}</td><td>{{ i.categoria_nome }}</td><td>{{ i.tipo }}</td><td>{{ i.valor_centavos|moeda }}</td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Nenhum dado para exibir.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

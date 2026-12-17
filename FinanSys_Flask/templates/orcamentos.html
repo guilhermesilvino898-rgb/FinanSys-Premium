@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Orçamentos · FinanSys{% endblock %}
+{% block heading %}Orçamentos{% endblock %}
+{% block content %}
+<section class="panel form-panel"><div class="panel-heading"><div><span class="eyebrow">PLANEJAMENTO</span><h3>Definir limite por categoria</h3></div></div>
+<form method="post" class="inline-form"><label>Categoria<select name="categoria_id" required>{% for c in categorias %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}</select></label><label>Limite mensal (R$)<input name="limite" required inputmode="decimal" placeholder="Ex.: 500,00"></label><button class="btn btn-primary">Salvar orçamento</button></form></section>
+<section class="panel"><div class="panel-heading"><h3>Acompanhamento</h3><form class="month-form"><input type="month" name="mes" value="{{ mes }}"><button class="btn btn-secondary">Filtrar</button></form></div>
+{% for i in itens %}{% set pct = (i.gasto * 100 / i.limite_centavos) if i.limite_centavos else 0 %}<div class="budget-row"><div class="budget-title"><b>{{ i.nome }}</b><span>{{ i.gasto|moeda }} / {{ i.limite_centavos|moeda }}</span></div><div class="bar-track budget-track"><i class="{{ 'over' if pct >= 100 else '' }}" style="width: {{ [pct, 100]|min }}%"></i></div><small class="{{ 'negative' if pct >= 100 else 'muted' }}">{{ pct|round|int }}% utilizado{% if pct >= 100 %} · Limite ultrapassado{% endif %}</small></div>{% else %}<div class="empty-state">Nenhum orçamento definido ainda.</div>{% endfor %}
+</section>
+{% endblock %}
